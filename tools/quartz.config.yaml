@@ -1,0 +1,59 @@
+configuration:
+  pageTitle: Henry
+  pageTitleSuffix: " · Henry"
+  baseUrl: henry-18-dot.github.io
+  locale: zh-CN
+  enableSPA: false
+  enablePopovers: false
+  ignorePatterns: []
+  analytics: null
+  links:
+    markdownLinkResolution: relative
+  contentIndex:
+    enableRSS: false
+    enableSiteMap: true
+  theme:
+    fontOrigin: local
+    cdnCaching: false
+    typography:
+      header: Georgia
+      body: system-ui
+      code: monospace
+    colors:
+      lightMode: &palette
+        light: "#faf9f6"
+        lightgray: "#dddcd7"
+        gray: "#716f67"
+        darkgray: "#363832"
+        dark: "#242620"
+        secondary: "#385f51"
+        tertiary: "#4c655c"
+        highlight: "#e8eee9"
+        textHighlight: "#ede5bd"
+      darkMode: *palette
+plugins:
+  - source: "@quartz-community/content-page"
+    enabled: true
+  - source: "@quartz-community/folder-page"
+    enabled: true
+    options:
+      showFolderCount: false
+      showSubfolders: false
+  - source: "@quartz-community/article-title"
+    enabled: true
+    layout:
+      position: beforeBody
+      condition: not-index
+  - source: "@quartz-community/github-flavored-markdown"
+    order: 30
+    enabled: true
+  - source: "@quartz-community/description"
+    enabled: true
+
+  - source: "@quartz-community/obsidian-flavored-markdown"
+    enabled: true
+    order: 40
+    options:
+      preset: strict
+
+      mermaid: false

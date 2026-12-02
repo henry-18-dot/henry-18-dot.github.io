@@ -1,1 +1,16 @@
-# henry-18-dot.github.io
+# Henry 的个人整理
+
+网站位于 https://henry-18-dot.github.io/ ，由 Quartz 5 生成，GitHub Pages 发布 `main` 分支根目录。
+
+文章在 `content/`，六个栏目各有一个 `index.md`。诗歌位于 `content/Affairs/诗歌/`，组名和数字文件名对应原来的网址。页眉、样式和分享图片在 `design/`。原有软件作品仍可通过开发栏目进入。
+
+在仓库根目录运行以下 PowerShell 命令更新发布文件。首次构建需要 Git、Node.js 22.22 或更高版本，以及安装了 beautifulsoup4 的 Python。
+
+```powershell
+python tools/build.py
+if ($LASTEXITCODE -eq 0) {
+    Get-ChildItem ../built -Force | Copy-Item -Destination . -Recurse -Force
+}
+```
+
+移除文章时，同时删除根目录下对应的旧 HTML。提交并推送到 `main` 后，GitHub Pages 会更新网站。
