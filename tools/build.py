@@ -11,7 +11,7 @@ from bs4 import BeautifulSoup
 
 SITE = Path(__file__).resolve().parents[1]
 ENGINE = SITE.parent / "quartz-engine"
-OUTPUT = SITE.parent / "built"
+OUTPUT = Path(os.environ.get("HENRY_BUILD_OUTPUT", SITE.parent / "built")).resolve()
 CONTENT = SITE / "content"
 DESIGN = SITE / "design"
 BASE = "https://henry-18-dot.github.io"
@@ -73,6 +73,12 @@ def publish():
 
     header = (DESIGN / "header.html").read_text(encoding="utf-8")
     css = (DESIGN / "site.css").read_bytes()
+    # The document shell is separate from both Markdown and article HTML.
+    shell_src = SITE / "static" / "docs"
+    shell_output = OUTPUT / "static" / "docs"
+    shutil.copytree(shell_src, shell_output, dirs_exist_ok=True)
+    shell_rev = hashlib.sha256((shell_src / "shell.js").read_bytes()
+                               + (shell_src / "shell.css").read_bytes()).hexdigest()[:12]
     css_path = "/static/site-" + hashlib.sha256(css).hexdigest()[:10] + ".css"
     (OUTPUT / css_path[1:]).write_bytes(css)
     for original, proper in pages:
@@ -100,6 +106,8 @@ def publish():
             bar.nav.append(link)
         soup.body.insert(0, bar)
         soup.head.append(soup.new_tag("link", rel="stylesheet", href=css_path))
+        soup.head.append(soup.new_tag("script", defer=True,
+                                      src=f"/static/docs/shell.js?v={shell_rev}"))
         original.write_text(str(soup), encoding="utf-8")
     # Quartz lowercases slugs. Keep the spelling of the poetry collection's public URLs.
     folders = {d for proper in sources.values() for d in proper.parents if d != Path(".")}

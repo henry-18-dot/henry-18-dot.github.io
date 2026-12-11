@@ -1,3 +1,4 @@
+import "./static/docs/shell.js";
 await Promise.all([
   import("./static/scripts/script-0-7584c55a.js")
 ]);
